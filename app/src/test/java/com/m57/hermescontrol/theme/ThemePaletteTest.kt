@@ -171,6 +171,38 @@ class ThemePaletteTest {
         }
     }
 
+    /**
+     * Cyberpunk accent-ink gate.
+     *
+     * The web source palette is shadcn-shaped: its `secondary`/`accent` tokens are
+     * SURFACES paired with a `…Foreground` ink. Material 3's `secondary`/`tertiary`
+     * are the opposite — accent INKS painted straight onto background/surface as
+     * icon tints, progress indicators and badge text (ToolBubble, CronJobsScreen,
+     * AchievementsScreen, SourceBadge, ContextUsageChip, GatewayScreen). Assigning
+     * the web surface token to the bare Material slot yields ~1.2:1 invisible ink,
+     * so this guards the corrected direction of that mapping.
+     *
+     * Scoped to CYBERPUNK deliberately: Nord light and Catppuccin light ship
+     * pastel accents at ~2.3:1 today, so a fleet-wide version of this gate would
+     * fail on pre-existing presets and is tracked separately.
+     */
+    @Test
+    fun cyberpunkAccentInksAreVisibleOnItsSurfaces() {
+        val scheme = CyberpunkTheme.darkScheme!!
+        listOf(
+            "secondary" to scheme.secondary,
+            "tertiary" to scheme.tertiary,
+            "outline" to scheme.outline,
+        ).forEach { (name, ink) ->
+            listOf("background" to scheme.background, "surface" to scheme.surface).forEach { (bgName, bg) ->
+                assertTrue(
+                    "Cyberpunk $name/$bgName contrast must be >= 3:1 (painted as icon tint/badge text)",
+                    contrast(ink, bg) >= 3f,
+                )
+            }
+        }
+    }
+
     @Test
     fun amoledShipsDarkOnly() {
         assertTrue("AMOLED must ship a dark scheme", AmoledTheme.darkScheme != null)

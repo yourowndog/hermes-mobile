@@ -165,6 +165,7 @@ private fun ThemePreset.label(): String =
             ThemePreset.AMOLED -> R.string.theme_preset_amoled
             ThemePreset.NORD -> R.string.theme_preset_nord
             ThemePreset.GARNET -> R.string.theme_preset_garnet
+            ThemePreset.CYBERPUNK -> R.string.theme_preset_cyberpunk
         },
     )
 
