@@ -40,8 +40,10 @@ import androidx.compose.ui.unit.dp
 import com.m57.hermescontrol.R
 import com.m57.hermescontrol.data.model.BusySendMode
 import com.m57.hermescontrol.theme.AppFontFamily
+import com.m57.hermescontrol.theme.ChatTypography
 import com.m57.hermescontrol.theme.ThemePreference
 import com.m57.hermescontrol.theme.ThemePreset
+import com.m57.hermescontrol.ui.chat.MarkdownText
 import com.m57.hermescontrol.ui.chat.label
 import com.m57.hermescontrol.ui.settings.SectionCard
 import com.m57.hermescontrol.ui.thememarketplace.ThemeMarketplaceRecoveryBanner
@@ -258,7 +260,7 @@ internal fun AppearanceSection(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Text(
-                AppFontFamily.entries.first { it.key == chatFontFamily }.displayName,
+                AppFontFamily.fromKey(chatFontFamily).displayName,
             )
         }
         DropdownMenu(
@@ -278,6 +280,23 @@ internal fun AppearanceSection(
                 )
             }
         }
+    }
+    Spacer(modifier = Modifier.height(12.dp))
+    ChatFontPreview(chatFontFamily)
+}
+
+@Composable
+internal fun ChatFontPreview(fontFamilyKey: String) {
+    Text(
+        text = stringResource(R.string.settings_chat_font_preview_title),
+        style = MaterialTheme.typography.labelMedium,
+    )
+    ChatTypography(fontFamilyKey) {
+        MarkdownText(
+            text = stringResource(R.string.settings_chat_font_preview_sample),
+            textColor = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.testTag("chat_font_preview"),
+        )
     }
 }
 

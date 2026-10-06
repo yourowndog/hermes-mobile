@@ -94,6 +94,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.m57.hermescontrol.R
+import com.m57.hermescontrol.data.local.AuthManager
+import com.m57.hermescontrol.theme.ChatTypography
 import com.m57.hermescontrol.theme.LocalChatFontScale
 import com.m57.hermescontrol.ui.bots.group.components.GroupChatComposer
 import com.m57.hermescontrol.ui.bots.group.components.GroupChatSettingsDialog
@@ -123,6 +125,7 @@ fun GroupChatScreen(
     viewModel: GroupChatViewModel = viewModel { GroupChatViewModel() },
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val chatFontFamily by AuthManager.fontFamilyFlow.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
     val scrollScope = rememberCoroutineScope()
     val scrollController = rememberChatScrollController(listState, scrollScope)
@@ -272,46 +275,49 @@ fun GroupChatScreen(
                                 .weight(1f)
                                 .fillMaxWidth(),
                     ) {
-                        CompositionLocalProvider(LocalDensity provides chatDensity) {
-                            LazyColumn(
-                                state = listState,
-                                modifier = Modifier.fillMaxSize(),
-                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                                verticalArrangement = Arrangement.spacedBy(12.dp),
-                            ) {
-                                items(
-                                    items = state.messages,
-                                    key = { it.id },
-                                ) { message ->
-                                    GroupMessageCard(message = message)
-                                }
+                        ChatTypography(chatFontFamily) {
+                            CompositionLocalProvider(LocalDensity provides chatDensity) {
+                                LazyColumn(
+                                    state = listState,
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                                ) {
+                                    items(
+                                        items = state.messages,
+                                        key = { it.id },
+                                    ) { message ->
+                                        GroupMessageCard(message = message)
+                                    }
 
-                                state.activeSpeaker?.let { speaker ->
-                                    item(key = "active_speaker") {
-                                        val thinkingText = stringResource(R.string.group_chat_thinking, speaker)
-                                        val isThinkingRtl = remember(thinkingText) { BidiUtils.isRtlText(thinkingText) }
-                                        Row(
-                                            modifier = Modifier.padding(start = 8.dp, top = 4.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                        ) {
-                                            CircularProgressIndicator(
-                                                modifier = Modifier.size(14.dp),
-                                                strokeWidth = 2.dp,
-                                            )
-                                            Spacer(modifier = Modifier.width(8.dp))
-                                            Text(
-                                                text = thinkingText,
-                                                style =
-                                                    MaterialTheme.typography.bodySmall.copy(
-                                                        textDirection =
-                                                            if (isThinkingRtl) {
-                                                                TextDirection.Rtl
-                                                            } else {
-                                                                TextDirection.Ltr
-                                                            },
-                                                    ),
-                                                color = MaterialTheme.colorScheme.primary,
-                                            )
+                                    state.activeSpeaker?.let { speaker ->
+                                        item(key = "active_speaker") {
+                                            val thinkingText = stringResource(R.string.group_chat_thinking, speaker)
+                                            val isThinkingRtl =
+                                                remember(thinkingText) { BidiUtils.isRtlText(thinkingText) }
+                                            Row(
+                                                modifier = Modifier.padding(start = 8.dp, top = 4.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                            ) {
+                                                CircularProgressIndicator(
+                                                    modifier = Modifier.size(14.dp),
+                                                    strokeWidth = 2.dp,
+                                                )
+                                                Spacer(modifier = Modifier.width(8.dp))
+                                                Text(
+                                                    text = thinkingText,
+                                                    style =
+                                                        MaterialTheme.typography.bodySmall.copy(
+                                                            textDirection =
+                                                                if (isThinkingRtl) {
+                                                                    TextDirection.Rtl
+                                                                } else {
+                                                                    TextDirection.Ltr
+                                                                },
+                                                        ),
+                                                    color = MaterialTheme.colorScheme.primary,
+                                                )
+                                            }
                                         }
                                     }
                                 }
