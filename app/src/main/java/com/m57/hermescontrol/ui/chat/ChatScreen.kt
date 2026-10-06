@@ -93,9 +93,8 @@ import com.m57.hermescontrol.data.session.ActiveSessionHolder
 import com.m57.hermescontrol.data.ws.ConnectionStatus
 import com.m57.hermescontrol.data.ws.HermesWsClient
 import com.m57.hermescontrol.notification.NotificationHelper
-import com.m57.hermescontrol.theme.AppFontFamily
+import com.m57.hermescontrol.theme.ChatTypography
 import com.m57.hermescontrol.theme.LocalHermesStatusColors
-import com.m57.hermescontrol.theme.createTypography
 import com.m57.hermescontrol.ui.chat.components.ChatAppUpdateSection
 import com.m57.hermescontrol.ui.chat.components.ChatConnectionBanner
 import com.m57.hermescontrol.ui.chat.components.ChatHistoryWindowBanner
@@ -749,8 +748,7 @@ fun ChatScreen(
                 // family so only the message list picks it up — settings,
                 // navigation, and every other screen keep the default type
                 // (Codex review: scope the font choice, don't mutate unrelated UI).
-                val chatTypography = createTypography(AppFontFamily.fromKey(chatFontFamily).toFontFamily)
-                MaterialTheme(typography = chatTypography) {
+                ChatTypography(chatFontFamily) {
                     FullBleedChatList(
                         transcript =
                             transcriptState.copy(

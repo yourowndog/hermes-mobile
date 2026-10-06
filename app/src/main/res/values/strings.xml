@@ -399,7 +399,9 @@
 
     <!-- Chat Font Family -->
     <string name="settings_item_chat_font_family">Chat Font Family</string>
-    <string name="settings_desc_chat_font_family">Choose the font family for chat messages</string>
+    <string name="settings_chat_font_preview_title">Chat font preview</string>
+    <string name="settings_chat_font_preview_sample">The quick brown fox jumps over the lazy dog. Wi 0123456789.</string>
+    <string name="settings_desc_chat_font_family">Changes chat messages only. Settings and menus keep the system font.</string>
 
     <!-- Language -->
     <string name="settings_item_language">Language</string>
