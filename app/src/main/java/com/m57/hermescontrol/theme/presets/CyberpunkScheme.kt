@@ -40,7 +40,7 @@ import com.m57.hermescontrol.theme.buildThemeDarkOnly
 //   secondaryForeground     → secondary / onSecondaryContainer
 //   accent                  → tertiaryContainer
 //   accentForeground        → tertiary / onTertiaryContainer
-//   border / input          → outlineVariant + errorContainer
+//   border / input          → outlineVariant (decorative only)
 //   ring / midground        → primary (same neon green)
 //   destructive             → error / onErrorContainer
 //   destructiveForeground   → onError
@@ -58,7 +58,10 @@ import com.m57.hermescontrol.theme.buildThemeDarkOnly
 //   - `userBubbleBorder` (#004800) is dropped: Compose draws the user
 //     bubble as a solid `primary` fill with no stroke (ChatBubble.kt),
 //     so there is no border slot to carry it, and as an `errorContainer`
-//     it would put `onErrorContainer` at 2.76:1 — under the 3:1 gate.
+//     it would put `onErrorContainer` at 2.76:1 — under the 4.5:1 text gate.
+//   - `errorContainer` uses the darkest sidebar surface so neon red
+//     `onErrorContainer` remains legible; the original border swatch
+//     gives only 3.74:1 against the red ink.
 //   - `ring`, `midground` collapse onto `primary` — all three are the
 //     same neon green in the source palette.
 //   - Status colours (success/warning/info) are drawn from the
@@ -70,6 +73,7 @@ private val CyberpunkBg = Color(0xFF000A00) // background, primaryForeground, de
 private val CyberpunkFg = Color(0xFF00FF41) // foreground, primary, ring, midground
 private val CyberpunkCard = Color(0xFF001200) // card
 private val CyberpunkMuted = Color(0xFF001A00) // muted
+
 // Source mutedForeground #1A8A30 reaches only 4.11:1 on #001A00.
 // Lift the same green to preserve readable normal text under the 4.5:1 contract.
 private val CyberpunkMutedFg = Color(0xFF209539)
@@ -154,7 +158,7 @@ val CyberpunkTheme =
                         warningContainer = CyberpunkAccent,
                         onWarning = CyberpunkBg,
                         error = CyberpunkDestructive,
-                        errorContainer = CyberpunkBorder,
+                        errorContainer = CyberpunkSidebarBg,
                         onError = CyberpunkBg,
                         onErrorContainer = CyberpunkDestructive,
                         info = CyberpunkMutedFg,

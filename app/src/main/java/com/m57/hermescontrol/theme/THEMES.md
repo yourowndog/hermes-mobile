@@ -26,7 +26,8 @@ app/src/main/java/com/m57/hermescontrol/theme/
     ├── CatppuccinScheme.kt
     ├── AmoledScheme.kt            # dark-only (ThemeMode.DARK_ONLY)
     ├── NordScheme.kt
-    └── GarnetScheme.kt
+    ├── GarnetScheme.kt
+    └── CyberpunkScheme.kt          # dark-only neon green on black
 ```
 
 ## The template — one shape for every theme
@@ -114,6 +115,20 @@ container. Dark primary/text/icons use a lighter `#FFB4AB` for contrast; rose
 secondary and copper tertiary roles, their containers, fixed accents, inverse
 primary, and surface tint follow the new accent family. Both modes are shipped.
 
+## Cyberpunk and imported themes
+
+Cyberpunk is a dark-only built-in preset ported from the Hermes dashboard's
+neon-green palette. Material secondary and tertiary are accent inks, unlike
+the web palette's dark `secondary` and `accent` surface values; the port maps
+those web surface tokens to Material accent containers instead. The error
+container uses the dark sidebar surface for readable neon-red error text.
+
+The `CUSTOM` option is different from the built-in registry: a palette selected
+in the theme marketplace is supplied at runtime and falls back to Default if
+none is selected. `ThemeRegistry` deliberately excludes that dynamic slot from
+its static-preset coverage test. Imported palettes should be previewed and
+checked for contrast before use; the bundled-theme tests do not certify them.
+
 ## Theme modes
 
 A theme declares which modes it ships via the factory you build it with:
@@ -129,7 +144,7 @@ doesn't ship — never to a sibling preset.
 
 ## The dispatcher
 
-`ThemeRegistry.kt` maps every `ThemePreset` to one `ThemePalette`. Resolution,
+`ThemeRegistry.kt` maps every built-in `ThemePreset` to one `ThemePalette`. Resolution,
 UI selection, and palette tests use this registry. An exact enum/registry coverage
 test rejects missing, duplicate, or reordered entries. Android string resources
 stay in the UI’s exhaustive label mapping, outside the palette model.
